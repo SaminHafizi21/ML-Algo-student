@@ -28,6 +28,12 @@ dependencies = [
     "implicit>=0.7",
     "h5py>=3.8",
 
+    # NLP (week 10, word embeddings & RAG)
+    "nltk>=3.8",
+    "gensim>=4.3",
+    "wordcloud>=1.9",
+    "pypdf>=4.0",
+
     # Utilities
     "tqdm>=4.66,<4.68",
     "requests>=2.31,<2.33",
