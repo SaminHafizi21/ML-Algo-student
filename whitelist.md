@@ -11,3 +11,4 @@
 - https://www.statsmodels.org/stable/index.html
 - https://pep8.org/
 - https://www.python.org
+- https://benfred.github.io/implicit/
