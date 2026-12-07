@@ -28,6 +28,15 @@ dependencies = [
     "implicit>=0.7",
     "h5py>=3.8",
 
+    # NLP (week 10, word embeddings & RAG)
+    "nltk>=3.8",
+    "gensim>=4.3",
+    "wordcloud>=1.9",
+    "pypdf>=4.0",
+    # Week 11, semantic search & RAG demo (SBERT document embeddings + BM25)
+    "sentence-transformers>=2.6,<3.0",
+    "rank_bm25>=0.2",
+
     # Utilities
     "tqdm>=4.66,<4.68",
     "requests>=2.31,<2.33",
