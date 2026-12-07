@@ -6,7 +6,7 @@ paginate: true
 
 <!-- _class: title-slide -->
 
-# Week 11
+# Week 10
 ## NLP: word embeddings
 
 ---
@@ -677,124 +677,6 @@ $$\text{King} - \text{Man} + \text{Woman} \approx \text{Queen}$$
 
 [DEMO] Notebook: `nlp/word2vec_RAG/Word_embeddings.ipynb`
 
----
-
-<!-- _class: red-bg -->
-# Van embeddings naar RAG
-
----
-
-## Van woorden naar documenten
-
-- Tot nu toe kregen **woorden** een vector
-- Voor RAG krijgen hele **documenten** (of tekst-chunks) een vector
-- Eenvoudig: het **gemiddelde** van de woordvectoren
-
-$$d = \frac{1}{N} \sum_{i=1}^{N} \text{embedding}(w_i)$$
-
-- Beter: een gespecialiseerd **document-embedding model** (bv. SBERT via `sentence-transformers`)
-
----
-
-## Semantic search
-
-- Embed **alle documenten** én de **query** met dezelfde functie
-- Cosinus similariteit zoekt de documenten die **qua betekenis** het dichtst liggen
-- Geen keyword matching, wel zoeken op **betekenis**
-- Top-k = de **meest relevante documenten**
-
-```mermaid
-flowchart LR
-    D[Documenten] --> DE[Embed documenten]
-    Q[Query] --> QE[Embed query]
-    DE --> CS[Cosinus similariteit]
-    QE --> CS
-    CS --> K[Top-k documenten]
-```
-
-[DEMO] Notebook: `nlp/word2vec_RAG/Word_embeddings.ipynb`
-
----
-
-## BM25: klassieke retrieval
-
-- **BM25** sorteert documenten op relevantie voor de **zoektermen**
-- Bouwt voort op het **TF-IDF**-idee, met twee aanpassingen
-- **lengtenormalisatie**: korte documenten scoren hoger dan lange
-- **saturatie**: hoe vaker een term voorkomt, hoe minder extra gewicht
-- In de praktijk: **hybride zoeken** = BM25 (keywords) + embeddings (betekenis)
-
----
-
-## RAG: retrieval-augmented generation
-
-- **Retrieval**: semantic search haalt de top-k **context** op bij de vraag
-- **Generation**: die context gaat in de **prompt** van een LLM
-- De LLM antwoordt **op basis van de opgehaalde documenten**
-
-```mermaid
-flowchart TD
-    Q[Vraag] --> SR[Semantic search]
-    DB[(Documenten)] --> SR
-    SR --> CTX[Top-k context]
-    CTX --> PR[Prompt + context]
-    PR --> LLM[LLM]
-    LLM --> A[Antwoord]
-```
-
-> 💡 Zo kan een LLM antwoorden over **jouw documenten**, zonder (her)trainen
-
----
-
-## LangChain: framework voor LLM-apps
-
-- **LangChain** biedt herbruikbare bouwstenen voor RAG-pijplijnen
-- **loaders**: documenten inlezen en splitsen
-- **embedding modellen**: vectoren maken van tekst
-- **vector stores**: index van embeddings voor semantic search
-- **retrievers**: de top-k context ophalen
-- **chains**: prompt + LLM koppelen
-
----
-
-## LangChain: dezelfde stappen, als componenten
-
-```mermaid
-flowchart LR
-    L[Loader] --> S[Splitter]
-    S --> E[Embedding model]
-    E --> S2[(Vector store)]
-    S2 --> R[Retriever]
-    R --> C[Chain: prompt + LLM]
-    C --> A[Antwoord]
-```
-
-- De stappen zijn **dezelfde** als in de notebook, verpakt in componenten
-
----
-
-## LangChain in code
-
-```python
-from langchain_community.document_loaders import TextLoader
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
-
-loader = TextLoader("documenten.txt")
-docs = loader.load_and_split()
-
-embedder = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-db = FAISS.from_documents(docs, embedder)
-
-context = db.similarity_search("Hoe werkt word2vec?", k=3)
-```
-
-- Laden, inbedden en doorzoeken in **drie blokken**
-
-[DEMO] Notebook: `nlp/word2vec_RAG/Word_embeddings.ipynb`
-
----
-
 <!-- _class: red-bg -->
 # Samenvatten
 
@@ -806,8 +688,6 @@ context = db.similarity_search("Hoe werkt word2vec?", k=3)
 - Count-based, **PPMI** en **TF-IDF** leveren sparse vectoren; TF-IDF weegt op zeldzaamheid
 - Word2Vec: kies **Skip-Gram** (`sg=1`) en hyperparameters bewust, **window 5-10**, dimensie **300**, negative samples **2-5** tot **15-20**
 - Lowercase en tokeniseer het corpus **consequent** vóór het trainen (NLTK)
-- Test de embedding **semantisch**: nearest neighbours en analogieën
-- Voor RAG: embed query en documenten met **dezelfde** functie; combineer met **BM25**
 
 ---
 
@@ -817,8 +697,6 @@ context = db.similarity_search("Hoe werkt word2vec?", k=3)
 - Bag-of-words / count-based / PPMI / TF-IDF: **statistische** vectoren; Word2Vec leert **iteratief** via softmax-kansen
 - **GloVe** en **fastText**: andere manieren om dense embeddings te leren, fastText kent ook onbekende woorden
 - **Transformer embeddings** zijn contextueel en passen in stap 4 (deep learning)
-- **Semantic search**: query en documenten in dezelfde ruimte, top-k via cosinus; **BM25** voor keywords
-- **LangChain** verpakt de RAG-pijplijn in bouwstenen (loaders, vector stores, retrievers, chains)
 
 ---
 

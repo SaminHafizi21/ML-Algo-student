@@ -33,6 +33,9 @@ dependencies = [
     "gensim>=4.3",
     "wordcloud>=1.9",
     "pypdf>=4.0",
+    # Week 11, semantic search & RAG demo (SBERT document embeddings + BM25)
+    "sentence-transformers>=2.6,<3.0",
+    "rank_bm25>=0.2",
 
     # Utilities
     "tqdm>=4.66,<4.68",
